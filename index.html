@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Moving Circles</title>
+</head>
+<body>
+<canvas id="myCanvas" width="500" height="400" style="border:1px solid black;"></canvas>
+
+<script>
+const canvas = document.getElementById("myCanvas");
+const ctx = canvas.getContext("2d");
+const colors = ["red", "blue", "green", "purple", "yellow", "orange", "pink", "cyan"];
+function rand(min, max) {
+    return Math.floor(Math.random() * (max - min + 1) + min);
+}
+
+// 
+let circles = [];
+
+for (let i = 0; i < 15; i++) {
+    circles.push({
+        x: rand(20, canvas.width - 20),
+        y: rand(20, canvas.height - 20),
+        r: rand(10, 40),
+        color: colors[rand(0, colors.length - 1)],
+        dx: rand(-3, 3) || 2,  
+        dy: rand(-3, 3) || 2    
+    });
+}
+
+// 
+function drawCircles() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    for (let c of circles) {
+        ctx.beginPath();
+        ctx.arc(c.x, c.y, c.r, 0, Math.PI * 2);
+        ctx.fillStyle = c.color;
+        ctx.fill();
+
+        c.x += c.dx;
+        c.y += c.dy;
+
+        if (c.x + c.r > canvas.width || c.x - c.r < 0) {
+            c.dx *= -1;
+        }
+        if (c.y + c.r > canvas.height || c.y - c.r < 0) {
+            c.dy *= -1;
+        }
+    }
+}
+
+setInterval(drawCircles, 20);
+</script>
+</body>
+</html>
